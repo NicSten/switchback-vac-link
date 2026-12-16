@@ -83,3 +83,4 @@ fits:
   - {name: Pad length between centers, part_mm: 6, clearance_mm: 1, space_mm: 16}
   - {name: Antenna module width, part_mm: 14, clearance_mm: 1, space_mm: 22.86}
   - {name: Button width from nearest side, part_mm: 2.8, clearance_mm: 1, space_mm: 12.7}
+wiring: {pullup_kohm: 47, led_series_kohm: 5.1, pressed_ua: 70, led_max_ma: 0.65}

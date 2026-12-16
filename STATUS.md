@@ -14,7 +14,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
 - [x] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md`
 - [x] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
-- [ ] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
+- [x] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
 - [ ] 12 Independent audit (`/dw-audit`, fresh session): `docs/10-design-audit.md`
 - [ ] 13 One-pager and README (`/dw-onepager`): `docs/00-one-pager.md, README.md`
 
@@ -37,3 +37,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 08 Exercise the receiver core through dropout and recovery
 - 2026-12-16 · 09 Compile both Feather roles and test the shared control logic
 - 2026-12-16 · 10 Export paired carrier CAD and review four rendered views
+- 2026-12-16 · 11 Verify onboard pin map and generate wiring views
