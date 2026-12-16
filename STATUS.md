@@ -11,7 +11,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 05 BOM and cost (`/dw-bom`): `bom/bom.csv, docs/05-bom-and-cost.md`
 - [x] 06 Power (`/dw-power`): `docs/04-power-budget.md`
 - [x] 07 Risks (part of `/dw-bom` and `/dw-power`, finished in `/dw-audit`): `docs/06-risks-and-open-questions.md`
-- [ ] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
+- [x] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
 - [ ] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md`
 - [ ] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
 - [ ] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
@@ -34,3 +34,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 05 Price one indicator kit and validate planned inventory
 - 2026-12-16 · 06 Bound continuous USB input and regulator dissipation
 - 2026-12-16 · 07 Rank hazards and specify first evidence needed
+- 2026-12-16 · 08 Exercise the receiver core through dropout and recovery
