@@ -21,3 +21,21 @@ garage: {load_v_ac: 120, switched_loads: 1, commands: ["ON","OFF"], platform: ES
 # Espressif ESP-IDF 4.4.7 esp_now.rst and Adafruit Feather V2 board sources in docs/07
 radio: {rate_bps: 1000000, max_bytes: 250, channel: 1, mhz: 2412, tx_dbm: 10, threshold_dbm: -85, clutter_db: 20, fspl_constant: 32.44, distance_km: 0.01}
 board: {button: 38, indicator: 13, clock_mhz: 240, serial_bps: 115200, logic_v: 3.3}
+requirements:
+  range_m: 10
+  trials: 100
+  min_success: 99
+  response_ms: 250
+  timeout_ms: 500
+  max_stop_ms: 550
+  debounce_ms: 30
+  poll_ms: 100
+  stale_ms: 300
+  usb_v: 5
+  pair_budget_w: 10
+  ambient_c: [10,35]
+  bench_drop_mm: 0
+  accidental_starts: 0
+  channels: 1
+  external_mains_connections: 0
+  min_usb_a: 1
