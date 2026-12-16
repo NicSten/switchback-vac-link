@@ -44,3 +44,4 @@ budgets:
   - {name: ESP-NOW frame, need: 8, limit: 250, unit: bytes, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
   - {name: Healthy radio traffic, need: 20480, limit: 1000000, unit: bps, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
   - {name: Diagnostic UART, need: 1000, limit: 115200, unit: bps, source: 'Serial.begin firmware/link/src/main.cpp, configured line rate'}
+cost: {board_pair: 50, usb_pair: 24, housing: 3, build: 12, total: 89, landed: 99.68, reduced_landed: 70.56, quoted_pct: 0}

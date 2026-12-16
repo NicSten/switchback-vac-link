@@ -9,3 +9,4 @@
 | 6 | Mistaking LED for verified motor state | Possible | High | Test user interpretation and add independent current feedback before product use |
 
 Confirm vacuum model and duty, actual garage span, handheld versus mounted remote, preferred gesture and price target. A radio command cannot replace an emergency stop.
+Cost exposure is high because all lines are allowances and the eventual motor interface remains unpriced. Obtain distributor breaks and a controller quote before funding.

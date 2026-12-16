@@ -8,7 +8,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 02 Research (`/dw-research`): `docs/07-market-research.md`
 - [x] 03 Requirements (`/dw-requirements`): `docs/02-requirements.md`
 - [x] 04 Architecture (`/dw-architecture`): `docs/03-system-design.md`
-- [ ] 05 BOM and cost (`/dw-bom`): `bom/bom.csv, docs/05-bom-and-cost.md`
+- [x] 05 BOM and cost (`/dw-bom`): `bom/bom.csv, docs/05-bom-and-cost.md`
 - [ ] 06 Power (`/dw-power`): `docs/04-power-budget.md`
 - [ ] 07 Risks (part of `/dw-bom` and `/dw-power`, finished in `/dw-audit`): `docs/06-risks-and-open-questions.md`
 - [ ] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
@@ -31,3 +31,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 02 Compare three published control approaches and record unavailable quotes
 - 2026-12-16 · 03 Derive restart, stale feedback, power and environmental acceptance tests
 - 2026-12-16 · 04 Budget ESP-NOW polling, response and obstruction margin
+- 2026-12-16 · 05 Price one indicator kit and validate planned inventory

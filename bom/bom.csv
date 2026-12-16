@@ -1,1 +1,7 @@
 subsystem,item,part,qty,qty_basis,unit_usd,price_basis,source,inventory_id,note
+Logic,ESP32 board,Adafruit 5400,2,one per end including controls PCB and connectors,25,estimate,round planning cap per integrated board,feather-esp32-v2,unquoted
+Power,USB adapter and lead,listed 5V 3A USB-C kit,2,one per board,12,estimate,allow 8 adapter plus 4 cable,usbc-5v3a-adapter,verify plug
+Housing,PETG tray,printed locally,2,one per board,0.5,estimate,20 g allowance at 25 USD per kg,petg-filament-1kg,excludes print time
+Housing,Insulating mounting pad pair,foam,2,one pair per tray,1,estimate,half dollar per pad,foam-pad-pair,confirm underside clearance
+Build,Assembly and checkout,bench labor,1,one kit,10,estimate,quarter hour at 40 USD per hour,,excludes engineering
+Build,Packaging,carton,1,one kit,2,estimate,carton and insert allowance,,no artwork
