@@ -39,3 +39,8 @@ requirements:
   channels: 1
   external_mains_connections: 0
   min_usb_a: 1
+protocol: {frame_bytes: 8, polls_hz: 10, traffic_bps: 1280, assumed_air_bytes: 128, airtime_bps: 20480, serial_bytes_s: 100, uart_bits: 10, loop_ms: 2, processing_allowance_ms: 20, nominal_ack_ms: 230, fspl_db: 60.1, margin_db: 14.9}
+budgets:
+  - {name: ESP-NOW frame, need: 8, limit: 250, unit: bytes, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
+  - {name: Healthy radio traffic, need: 20480, limit: 1000000, unit: bps, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
+  - {name: Diagnostic UART, need: 1000, limit: 115200, unit: bps, source: 'Serial.begin firmware/link/src/main.cpp, configured line rate'}
