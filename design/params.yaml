@@ -45,3 +45,14 @@ budgets:
   - {name: Healthy radio traffic, need: 20480, limit: 1000000, unit: bps, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
   - {name: Diagnostic UART, need: 1000, limit: 115200, unit: bps, source: 'Serial.begin firmware/link/src/main.cpp, configured line rate'}
 cost: {board_pair: 50, usb_pair: 24, housing: 3, build: 12, total: 89, landed: 99.68, reduced_landed: 70.56, quoted_pct: 0}
+power:
+  supply_v: 5
+  budget_w: 10
+  converter_efficiency: 0.66
+  loads:
+    - {name: Both ESP32 boards, w: 3.30, basis: 'engineering reserve 500 mA each at 3.3 V continuous including radio and memory'}
+    - {name: Both board peripherals, w: 0.66, basis: 'reserve 100 mA each at 3.3 V continuous for LEDs bridge and auxiliaries'}
+  adapter_a: 3
+  total_a: 1.2
+  total_w: 6
+  ldo_heat_w_each: 1.02
