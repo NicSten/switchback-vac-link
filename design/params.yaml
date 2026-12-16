@@ -57,3 +57,29 @@ power:
   total_w: 6
   ldo_heat_w_each: 1.02
 simulation: {duration_ms: 6000, press_ms: 600, release_ms: 1700, second_ms: 2400, loss_ms: 3000, recover_ms: 4000, rearm_ms: 4600, third_ms: 5100, final_ms: 5700, frame_ms: 100}
+mechanical:
+  # Adafruit Eagle layer 20 and component centers. Heights, pads and cable are provisional.
+  board: [50.8,22.86,1.6]
+  button: [26.2255,6.35,4.6,2.8,2]
+  usb: [2.667,11.43,9,9,3.4]
+  module: [39.37,11.43,19,14,3]
+  pad: [6,12,2]
+  pad_centers: [13,29]
+  clearance: 1
+  wall: 2.4
+  base: 2.4
+  rim: 6
+  radius: 2
+  plug_width: 16
+  cable_keepout: 40
+  overall: [55.2,29.66,8.4]
+  offset: 19
+fits:
+  - {name: PCB length to open end, part_mm: 50.8, clearance_mm: 1, space_mm: 52.8}
+  - {name: PCB width, part_mm: 22.86, clearance_mm: 1, space_mm: 24.86}
+  - {name: PCB and foam under rim, part_mm: 3.6, clearance_mm: 0, space_mm: 6}
+  - {name: USB overmold at open end, part_mm: 16, clearance_mm: 1, space_mm: 24.86}
+  - {name: Pad width on board, part_mm: 12, clearance_mm: 1, space_mm: 22.86}
+  - {name: Pad length between centers, part_mm: 6, clearance_mm: 1, space_mm: 16}
+  - {name: Antenna module width, part_mm: 14, clearance_mm: 1, space_mm: 22.86}
+  - {name: Button width from nearest side, part_mm: 2.8, clearance_mm: 1, space_mm: 12.7}

@@ -1,0 +1,218 @@
+views:
+- azim: 60
+  elev: 47
+  out: assets/housing_hero.png
+  parts:
+  - color: &id006
+    - 0.12
+    - 0.27
+    - 0.39
+    offset:
+    - 0
+    - -19
+    - 0
+    stl: cad/out/tray.stl
+  - color: &id001
+    - 0.3
+    - 0.3
+    - 0.3
+    offset:
+    - 0
+    - -19
+    - 0
+    stl: cad/out/foam.stl
+  - color: &id002
+    - 0.05
+    - 0.52
+    - 0.48
+    offset:
+    - 0
+    - -19
+    - 0
+    stl: cad/out/pcb.stl
+  - color: &id003
+    - 0.8
+    - 0.83
+    - 0.85
+    offset:
+    - 0
+    - -19
+    - 0
+    stl: cad/out/usb.stl
+  - color: &id004
+    - 0.45
+    - 0.48
+    - 0.53
+    offset:
+    - 0
+    - -19
+    - 0
+    stl: cad/out/module.stl
+  - color: &id005
+    - 1
+    - 0.48
+    - 0.06
+    offset:
+    - 0
+    - -19
+    - 0
+    stl: cad/out/button.stl
+  - color:
+    - 0.93
+    - 0.38
+    - 0.09
+    offset:
+    - 0
+    - 19
+    - 0
+    stl: cad/out/tray.stl
+  - color: *id001
+    offset:
+    - 0
+    - 19
+    - 0
+    stl: cad/out/foam.stl
+  - color: *id002
+    offset:
+    - 0
+    - 19
+    - 0
+    stl: cad/out/pcb.stl
+  - color: *id003
+    offset:
+    - 0
+    - 19
+    - 0
+    stl: cad/out/usb.stl
+  - color: *id004
+    offset:
+    - 0
+    - 19
+    - 0
+    stl: cad/out/module.stl
+  - color: *id005
+    offset:
+    - 0
+    - 19
+    - 0
+    stl: cad/out/button.stl
+  size:
+  - 1000
+  - 700
+  subtitle: Deft Works Designs   /   simplified board envelopes
+  title: Switchback   /   paired carriers
+  zoom: 0.81
+- azim: 175
+  elev: 21
+  out: assets/housing_front.png
+  parts:
+  - color: *id006
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/tray.stl
+  - color: *id001
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/foam.stl
+  - color: *id002
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/pcb.stl
+  - color: *id003
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/usb.stl
+  - color: *id004
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/module.stl
+  - color: *id005
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/button.stl
+  size:
+  - 1000
+  - 700
+  subtitle: Deft Works Designs   /   simplified board envelopes
+  title: USB entry
+  zoom: 0.81
+- azim: 30
+  elev: 33
+  out: assets/housing_rear.png
+  parts:
+  - color: *id006
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/tray.stl
+  - color: *id001
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/foam.stl
+  - color: *id002
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/pcb.stl
+  - color: *id003
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/usb.stl
+  - color: *id004
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/module.stl
+  - color: *id005
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/button.stl
+  size:
+  - 1000
+  - 700
+  subtitle: Deft Works Designs   /   simplified board envelopes
+  title: Antenna end
+  zoom: 0.81
+- azim: 130
+  elev: 58
+  out: assets/housing_detail.png
+  parts:
+  - color: *id006
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/tray.stl
+  - color: *id001
+    offset:
+    - 0
+    - 0
+    - 0
+    stl: cad/out/foam.stl
+  size:
+  - 1000
+  - 700
+  subtitle: Deft Works Designs   /   simplified board envelopes
+  title: Open cradle
+  zoom: 0.81

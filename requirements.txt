@@ -5,3 +5,7 @@ pillow
 pyyaml
 trimesh
 numba
+
+cadquery
+cairosvg
+networkx
