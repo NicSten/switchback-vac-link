@@ -16,13 +16,13 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
 - [x] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
 - [x] 12 Independent audit (`/dw-audit`, fresh session): `docs/10-design-audit.md`
-- [ ] 13 One-pager and README (`/dw-onepager`): `docs/00-one-pager.md, README.md`
+- [x] 13 One-pager and README (`/dw-onepager`): `docs/00-one-pager.md, README.md`
 
 ## Decisions waiting on Nic
 
 - Start with a shop vacuum. Confirm model, current, motor starting demand and manufacturer permission for remote starting before selecting a switching device.
 - Test at 10 m indoors with a handheld remote. Confirm distance and obstructions.
-- Leave cost, size and power sources open until requirements review.
+- Confirm budget and control preference. Current assumptions are a $149 illustrative scenario, USB power and hold-to-run. Confirm before selecting a field design.
 
 ## Log
 
@@ -39,3 +39,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 10 Export paired carrier CAD and review four rendered views
 - 2026-12-16 · 11 Verify onboard pin map and generate wiring views
 - 2026-12-16 · 12 Audit seven findings and fix debounce, stale state and timing claim
+- 2026-12-16 · 13 Publish the audited concept, reproduction checks and bench record

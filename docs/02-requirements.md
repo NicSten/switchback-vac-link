@@ -10,7 +10,7 @@ Provisional targets for the indicator prototype. Run each field trial with clear
 | S-2 | Healthy link response | ≤250 ms per transition | Feedback should feel immediate | Bench scope button and receiver LED nets |
 | S-3 | Lost link shutdown | ≤550 ms after last accepted reply | Lost OFF must expire | Bench silence remote and timestamp output |
 | S-4 | Restart inhibit | 0 starts while held after reset or timeout | Reconnection could restart suction | Host tests now and bench reboot each end |
-| S-5 | Local inhibit | OFF while pressed until renewed release and press | Radio may fail | Bench hold remote and tap receiver stop |
+| S-5 | Local inhibit | OFF while pressed until renewed release and press | Radio may fail | Bench hold remote and hold receiver stop |
 | S-6 | Remote indication | Clear by 300 ms plus loop delay without feedback | Stale feedback can mislead | Bench interrupt return path and scope LED |
 | E-1 | Pair input | ≤10 W combined | USB power only | Bench measure both rails at continuous traffic |
 | E-2 | Prevent polarity reversal | Keyed USB only | Protect board supply | Inspect connectors before energizing |

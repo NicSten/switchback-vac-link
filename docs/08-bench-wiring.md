@@ -25,5 +25,5 @@ The [board source and variant](07-market-research.md) define both nets. Neither 
 1. Disconnect all machinery. Inspect the headerless boards. Supply each separately through protected 5 V USB limited to 1 A. Check 3.3 V and stop for overheating or resets.
 2. Follow the [firmware procedure](../firmware/README.md). Check serial at 115200, both timing reports, idle LEDs and PASS. Verify the two station addresses.
 3. Pair and reset. Observe active=1 on each, release both, hold remote, then release. Scope SW1 and receiver D3 for S-2. Compare the delayed remote indication.
-4. Hold remote and press local stop. Verify no restart until release and a fresh press. Repeat with receiver reset and remote reset. Interrupt radio, timestamp final valid reply with debug instrumentation and verify S-3 and S-6. Stop on unexpected light.
+4. Hold remote and press local stop. Use a sustained local press. Short pulses can be missed. Verify no restart until release and a fresh press. Repeat with receiver reset and remote reset. Interrupt radio, timestamp final valid reply with debug instrumentation and verify S-3 and S-6. Stop on unexpected light.
 5. Perform the [field matrix](02-requirements.md) with LEDs alone. Record location, obstacles, supply minimum, misses and worst latency.
