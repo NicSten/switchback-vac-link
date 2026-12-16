@@ -12,7 +12,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 06 Power (`/dw-power`): `docs/04-power-budget.md`
 - [x] 07 Risks (part of `/dw-bom` and `/dw-power`, finished in `/dw-audit`): `docs/06-risks-and-open-questions.md`
 - [x] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
-- [ ] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md`
+- [x] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md`
 - [ ] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
 - [ ] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
 - [ ] 12 Independent audit (`/dw-audit`, fresh session): `docs/10-design-audit.md`
@@ -35,3 +35,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 06 Bound continuous USB input and regulator dissipation
 - 2026-12-16 · 07 Rank hazards and specify first evidence needed
 - 2026-12-16 · 08 Exercise the receiver core through dropout and recovery
+- 2026-12-16 · 09 Compile both Feather roles and test the shared control logic
