@@ -4,7 +4,7 @@ One line per stage. A stage is done when its gate in the skill passes. Tick it h
 same commit. `python tools/gate_check.py files` fails if a ticked file is missing or still a stub.
 
 - [x] 00 Setup (`/dw-new`): `CLAUDE.md, design/params.yaml`
-- [ ] 01 Client brief (`/dw-brief`): `docs/01-client-brief.md`
+- [x] 01 Client brief (`/dw-brief`): `docs/01-client-brief.md`
 - [ ] 02 Research (`/dw-research`): `docs/07-market-research.md`
 - [ ] 03 Requirements (`/dw-requirements`): `docs/02-requirements.md`
 - [ ] 04 Architecture (`/dw-architecture`): `docs/03-system-design.md`
@@ -20,8 +20,11 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 
 ## Decisions waiting on Nic
 
-(Each stage adds what it couldn't decide alone. Clear a line when Nic answers.)
+- Start with a shop vacuum. Confirm model, current, motor starting demand and manufacturer permission for remote starting before selecting a switching device.
+- Test at 10 m indoors with a handheld remote. Confirm distance and obstructions.
+- Leave cost, size and power sources open until requirements review.
 
 ## Log
 
 - 2026-12-16 · Local setup from 36cc412. ESP32 remote ON and OFF for a 120 V garage machine. Private GitHub creation pending.
+- 2026-12-16 · Defined low-voltage proof and deferred load selection.

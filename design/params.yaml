@@ -50,8 +50,15 @@ fits: []
 
 # Power loads. Use worst-case duty (highest ping/update rate the firmware allows).
 power:
-  supply_v: 12.0
+  supply_v: 0 # unset pending architecture
   budget_w: 0
   converter_efficiency: 0.85
   loads: []
 #  - {name: ESP32-S3 both cores, w: 0.20, basis: "60 mA at 3.3 V, datasheet"}
+
+garage:
+  load_v_ac: 120
+  switched_loads: 1
+  commands: [ "ON", "OFF" ]
+  proposed_range_m: 10
+  platform: ESP32
