@@ -3,7 +3,7 @@
 One line per stage. A stage is done when its gate in the skill passes. Tick it here in the
 same commit. `python tools/gate_check.py files` fails if a ticked file is missing or still a stub.
 
-- [ ] 00 Setup (`/dw-new`): `CLAUDE.md, design/params.yaml`
+- [x] 00 Setup (`/dw-new`): `CLAUDE.md, design/params.yaml`
 - [ ] 01 Client brief (`/dw-brief`): `docs/01-client-brief.md`
 - [ ] 02 Research (`/dw-research`): `docs/07-market-research.md`
 - [ ] 03 Requirements (`/dw-requirements`): `docs/02-requirements.md`
@@ -24,4 +24,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 
 ## Log
 
-(One dated line per session: what changed, which commit.)
+- 2026-12-16 · Local setup from 36cc412. ESP32 remote ON and OFF for a 120 V garage machine. Private GitHub creation pending.
