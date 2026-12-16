@@ -1,0 +1,27 @@
+# Switchback status
+
+One line per stage. A stage is done when its gate in the skill passes. Tick it here in the
+same commit. `python tools/gate_check.py files` fails if a ticked file is missing or still a stub.
+
+- [ ] 00 Setup (`/dw-new`): `CLAUDE.md, design/params.yaml`
+- [ ] 01 Client brief (`/dw-brief`): `docs/01-client-brief.md`
+- [ ] 02 Research (`/dw-research`): `docs/07-market-research.md`
+- [ ] 03 Requirements (`/dw-requirements`): `docs/02-requirements.md`
+- [ ] 04 Architecture (`/dw-architecture`): `docs/03-system-design.md`
+- [ ] 05 BOM and cost (`/dw-bom`): `bom/bom.csv, docs/05-bom-and-cost.md`
+- [ ] 06 Power (`/dw-power`): `docs/04-power-budget.md`
+- [ ] 07 Risks (part of `/dw-bom` and `/dw-power`, finished in `/dw-audit`): `docs/06-risks-and-open-questions.md`
+- [ ] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
+- [ ] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md`
+- [ ] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
+- [ ] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
+- [ ] 12 Independent audit (`/dw-audit`, fresh session): `docs/10-design-audit.md`
+- [ ] 13 One-pager and README (`/dw-onepager`): `docs/00-one-pager.md, README.md`
+
+## Decisions waiting on Nic
+
+(Each stage adds what it couldn't decide alone. Clear a line when Nic answers.)
+
+## Log
+
+(One dated line per session: what changed, which commit.)

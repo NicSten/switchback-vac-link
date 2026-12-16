@@ -1,0 +1,57 @@
+# Single source of truth for every number the design depends on.
+# Docs quote these values; sim, BOM, CAD and firmware scripts read them.
+# Change a number HERE, rerun the scripts, then fix any doc that quotes it.
+# Every entry that came from a datasheet or a web page carries a source.
+
+project:
+  name: "Switchback"
+  codename: "Switchback"
+  client: "Alderwick Shop Systems"          # fictional client for a portfolio demo
+
+pricing:
+  target_retail_usd: 0          # client's price promise
+  volume: 1000                  # BOM priced at this quantity
+  landed_factor: 1.12           # freight, duty, yield loss, test time on top of BOM
+  # Rule of thumb: max landed cost as a fraction of retail, per sales channel
+  channels:
+    direct: 0.50
+    retail: 0.33
+
+# Physics / system numbers, grouped however suits the product. Example:
+# acoustics:
+#   frequency_hz: 455000
+#   sound_speed_m_s: 1420       # source: near-freezing fresh water
+
+# Interface and compute budgets. tools/gate_check.py fails any line over 70 %
+# of its limit, or any line with no source for the limit.
+# This is what would have caught Glint's 6 Mbps-over-a-5-Mbaud-UART error.
+budgets: []
+#  - name: Head to topside link
+#    need: 3.0          # what the design asks for
+#    limit: 5.0         # what the part can do
+#    unit: Mbps
+#    source: "Espressif ESP32-S3 TRM, UART chapter (or the page you read)"
+#  - name: Beamforming compute
+#    need: 130
+#    limit: 480
+#    unit: M cycles/s
+
+# Mechanical fits. gate_check fails any where part + 2 x clearance > space.
+# This is what would have caught Glint's PCB being 4 mm wider than the housing.
+fits: []
+#  - name: Head PCB width in body
+#    part_mm: 55        # the thing that has to fit
+#    space_mm: 62       # inside dimension it goes into
+#    clearance_mm: 2    # each side
+#  - name: Head through 6 in ice hole (diagonal)
+#    part_mm: 90
+#    space_mm: 152
+#    clearance_mm: 10
+
+# Power loads. Use worst-case duty (highest ping/update rate the firmware allows).
+power:
+  supply_v: 12.0
+  budget_w: 0
+  converter_efficiency: 0.85
+  loads: []
+#  - {name: ESP32-S3 both cores, w: 0.20, basis: "60 mA at 3.3 V, datasheet"}
