@@ -5,7 +5,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 
 - [x] 00 Setup (`/dw-new`): `CLAUDE.md, design/params.yaml`
 - [x] 01 Client brief (`/dw-brief`): `docs/01-client-brief.md`
-- [ ] 02 Research (`/dw-research`): `docs/07-market-research.md`
+- [x] 02 Research (`/dw-research`): `docs/07-market-research.md`
 - [ ] 03 Requirements (`/dw-requirements`): `docs/02-requirements.md`
 - [ ] 04 Architecture (`/dw-architecture`): `docs/03-system-design.md`
 - [ ] 05 BOM and cost (`/dw-bom`): `bom/bom.csv, docs/05-bom-and-cost.md`
@@ -28,3 +28,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 
 - 2026-12-16 · Local setup from 36cc412. ESP32 remote ON and OFF for a 120 V garage machine. Public demo repository approved by Nic.
 - 2026-12-16 · Defined low-voltage proof and deferred load selection.
+- 2026-12-16 · 02 Compare three published control approaches and record unavailable quotes
