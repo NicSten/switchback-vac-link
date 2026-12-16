@@ -26,5 +26,5 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 
 ## Log
 
-- 2026-12-16 · Local setup from 36cc412. ESP32 remote ON and OFF for a 120 V garage machine. Private GitHub creation pending.
+- 2026-12-16 · Local setup from 36cc412. ESP32 remote ON and OFF for a 120 V garage machine. Public demo repository approved by Nic.
 - 2026-12-16 · Defined low-voltage proof and deferred load selection.
