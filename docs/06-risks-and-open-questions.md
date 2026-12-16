@@ -10,3 +10,8 @@
 
 Confirm vacuum model and duty, actual garage span, handheld versus mounted remote, preferred gesture and price target. A radio command cannot replace an emergency stop.
 Cost exposure is high because all lines are allowances and the eventual motor interface remains unpriced. Obtain distributor breaks and a controller quote before funding.
+
+Added by the design audit (2026-12-16)
+
+- Possible, high impact. A short local stop can fall between samples. Sweep pulse phase and measure the maximum loop gap. Use independent shutdown before motor integration.
+- Possible, high impact. U2 may overheat despite ample USB input capacity. Check the fitted regulator and thermal limits before sustained operation.

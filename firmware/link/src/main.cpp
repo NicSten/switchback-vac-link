@@ -89,9 +89,10 @@ void loop(){
         if(xQueueReceive(inbox,&f,0)&&(f.command==PollOn||f.command==PollOff)){
             reported=f.command==PollOn;
             seen=now;
-            sendFrame(packet(f.ticket,cmd));
+            if(cmd!=NoReply)sendFrame(packet(f.ticket,cmd));
         }
     }
+    if(now-seen>=STALE_MS)reported=false;
     bool led=active && (RECEIVER?rx.on:(reported && now-seen<STALE_MS));
     digitalWrite(DEMAND_LED,led);
     if(now-logTime>=1000){

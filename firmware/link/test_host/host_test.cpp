@@ -6,11 +6,15 @@ int main(){
     assert(b.sample(0,true)==Inhibit && b.sample(50,true)==Inhibit);
     b.sample(60,false);
     assert(b.sample(90,false)==Off);
-    b.sample(100,true);
+    assert(b.sample(100,true)==NoReply);
     assert(b.sample(105,false)==Off);
     b.sample(110,true);
     assert(b.sample(140,true)==On);
     Receiver r;
+    r.tick(110,true);
+    r.poll(120,1);
+    assert(b.sample(141,true)==On);
+    assert(r.accept(141,packet(1,On)) && !r.on);
     auto reply=[&](unsigned t,Cmd c){
         r.poll(t,t);
         assert(r.accept(t,packet(t,c)));

@@ -15,7 +15,7 @@ int main(){
             Frame q=r.poll(t,t);
             if(!loss){
                 seen=t; ack=q.command==PollOn;
-                r.accept(t,packet(q.ticket,cmd));
+                if(cmd!=NoReply)r.accept(t,packet(q.ticket,cmd));
             }
         }
         printf("%u,%d,%d,%d,%d\n",t,held,loss,r.on,ack&&t-seen<STALE_MS);

@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include "settings.h"
-enum Cmd : uint8_t { Off, On, Inhibit, PollOff, PollOn };
+enum Cmd : uint8_t { Off, On, Inhibit, PollOff, PollOn, NoReply };
 struct Frame {
     uint32_t ticket;
     Cmd command;
@@ -16,6 +16,8 @@ struct Button {
     Cmd sample(uint32_t t,bool value){
         if(raw!=value){raw=value;changed=t;}
         if(t-changed>=DEBOUNCE_MS){down=raw;if(!down)ready=true;}
+        // A pending press cannot prove release after an inhibit.
+        if(ready && raw && !down)return NoReply;
         return !ready?Inhibit:down?On:Off;
     }
 };

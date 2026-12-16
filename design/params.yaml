@@ -41,6 +41,7 @@ requirements:
   min_usb_a: 1
 protocol: {frame_bytes: 8, polls_hz: 10, traffic_bps: 1280, assumed_air_bytes: 128, airtime_bps: 20480, serial_bytes_s: 100, uart_bits: 10, loop_ms: 2, processing_allowance_ms: 20, nominal_ack_ms: 230, fspl_db: 60.1, margin_db: 14.9}
 budgets:
+  - {name: Control logic one core, need: 2500000, limit: 240000000, unit: cycles/s, source: "Feather V2 board definition docs/07 and audit estimate"}
   - {name: ESP-NOW frame, need: 8, limit: 250, unit: bytes, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
   - {name: Healthy radio traffic, need: 20480, limit: 1000000, unit: bps, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
   - {name: Diagnostic UART, need: 1000, limit: 115200, unit: bps, source: 'Serial.begin firmware/link/src/main.cpp, configured line rate'}
@@ -84,3 +85,5 @@ fits:
   - {name: Antenna module width, part_mm: 14, clearance_mm: 1, space_mm: 22.86}
   - {name: Button width from nearest side, part_mm: 2.8, clearance_mm: 1, space_mm: 12.7}
 wiring: {pullup_kohm: 47, led_series_kohm: 5.1, pressed_ua: 70, led_max_ma: 0.65}
+audit: {extra_loss_db: 5, stressed_margin_db: 9.9, stress_factor: 1.2, stressed_pair_w: 7.2, stressed_ldo_w: 1.224, comparisons_per_loop_allowance: 50, cycles_each_allowance: 100, loop_hz: 500, cycles_s: 2500000, plug_side_mm: 4.43}
+budgets_audit_note: "Logic estimate excludes RTOS, RNG and radio services. Clock from board definition in docs/07."

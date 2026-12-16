@@ -20,3 +20,11 @@ Provisional targets for the indicator prototype. Run each field trial with clear
 | E-6 | Isolation | 0 mains connections on prototype | Unverified switching could injure | Inspect wiring and firmware before test |
 
 Derived checks tie range to timeout and feedback, hold control to boot inhibition, USB to polarity and strain relief, and open mechanics to a restricted environment. A field trial uses stationary equipment with dust generation disabled.
+
+Added by the design audit (2026-12-16)
+
+| ID | Requirement | Target | Why | Verify by |
+|---|---|---|---|---|
+| S-7 | Inhibit during press debounce | 0 starts without release | A pending press could masquerade as release | Host regression and bench sweep local stop release across the remote debounce interval |
+
+For S-1 count a pair only when both S-2 edges pass. For S-5 use a sustained local press and record the shortest detected pulse. For S-6 interrupt receiver-to-remote traffic and test across timer rollover.
