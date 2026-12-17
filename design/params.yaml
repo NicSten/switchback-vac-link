@@ -19,7 +19,7 @@ pricing:
 
 garage: {load_v_ac: 120, switched_loads: 1, commands: ["ON","OFF"], platform: ESP32, proposed_range_m: 10}
 # Espressif ESP-IDF 4.4.7 esp_now.rst and Adafruit Feather V2 board sources in docs/07
-radio: {rate_bps: 1000000, max_bytes: 250, channel: 1, mhz: 2412, tx_dbm: 10, threshold_dbm: -85, clutter_db: 20, fspl_constant: 32.44, distance_km: 0.01}
+radio: {rate_bps: 1000000, max_bytes: 250, channel: 1, mhz: 2412, tx_dbm: 11, threshold_dbm: -85, clutter_db: 20, fspl_constant: 32.44, distance_km: 0.01}
 board: {button: 38, indicator: 13, clock_mhz: 240, serial_bps: 115200, logic_v: 3.3}
 requirements:
   range_m: 10
@@ -29,7 +29,7 @@ requirements:
   timeout_ms: 500
   max_stop_ms: 550
   debounce_ms: 30
-  poll_ms: 100
+  poll_ms: 50
   stale_ms: 300
   usb_v: 5
   pair_budget_w: 10
@@ -39,15 +39,30 @@ requirements:
   channels: 1
   external_mains_connections: 0
   min_usb_a: 1
-protocol: {frame_bytes: 8, polls_hz: 10, traffic_bps: 1280, assumed_air_bytes: 159, airtime_bps: 25440, serial_bytes_s: 100, uart_bits: 10, loop_ms: 2, processing_allowance_ms: 20, nominal_ack_ms: 230, fspl_db: 60.1, margin_db: 14.9}
+protocol: {frame_bytes: 8, polls_hz: 20, traffic_bps: 2560, assumed_air_bytes: 159, airtime_bps: 50880, serial_bytes_s: 100, uart_bits: 10, loop_ms: 2, processing_allowance_ms: 20, nominal_ack_ms: 130, fspl_db: 60.1, margin_db: 15.9}
 budgets:
-  - {name: Control logic one core, need: 2500000, limit: 240000000, unit: cycles/s, source: "Feather V2 board definition docs/07 and audit estimate"}
-  - {name: ESP-NOW frame, need: 8, limit: 250, unit: bytes, source: 'Espressif IDF v4.4.7 esp_now.rst, docs/07'}
-  - {name: Healthy radio traffic, need: 25440, limit: 1000000, unit: bps, source: 'limit Espressif IDF v4.4.7 esp_now.rst, docs/07. need (second audit 2026-12-17): 20 unicasts/s x 1.27 ms = 192 us long preamble + 51 B MAC frame 408 us + SIFS and ACK 314 us + DIFS and mean backoff 360 us, as 159 equivalent bytes at 1 Mbit/s; was an unsourced 128 B'}
-  - {name: Diagnostic UART, need: 1000, limit: 115200, unit: bps, source: 'Serial.begin firmware/link/src/main.cpp, configured line rate'}
-  # Added by the second design audit (2026-12-17)
-  - {name: 3.3 V regulator peak per board, need: 340, limit: 500, unit: mA, source: 'need = ESP32 datasheet Table 5-4 TX 802.11b 1 Mbps +19.5 dBm 240 mA (firmware leaves default TX power) + 100 mA board peripheral reserve below; limit = Adafruit Feather V2 pinouts guide, regulator 500 mA peak'}
-  - {name: Edge to receiver LED with one lost exchange, need: 250, limit: 250, unit: ms, source: 'need = 231 ms sim/latency_sweep.cpp (30 ms debounce + 2 polls + loop and 1 ms transit) + 19 ms left for Wi-Fi task latency, MAC retries and loop jitter, which docs/03 allows 20 ms; limit = S-2 in docs/02. Open: poll at 50 ms gives 150 of 250'}
+  # Standard v2 (2026-12-17): every need has a need_basis worked from the design. Poll is 50 ms (decision, docs/10).
+  - {name: Control logic one core, need: 2500000, limit: 240000000, unit: cycles/s,
+     need_basis: 'audit allowance 50 comparisons or updates per loop x 100 cycles each x 500 loops/s (1000 / protocol.loop_ms 2 ms) = 2.5 M cycles/s; excludes RTOS, Wi-Fi driver and RNG',
+     source: "240 MHz from the PlatformIO adafruit_feather_esp32_v2 board definition, docs/07"}
+  - {name: ESP-NOW frame, need: 8, limit: 250, unit: bytes,
+     need_basis: 'sizeof(Frame) = 4 B ticket + 1 B command + 3 B tag = 8 B, held by static_assert in firmware/link/src/link_core.h',
+     source: 'Espressif IDF v4.4.7 esp_now.rst (250 B max payload), docs/07'}
+  - {name: Healthy radio traffic, need: 50880, limit: 1000000, unit: bps,
+     need_basis: '20 polls/s (1000 / 50 ms poll) x 2 unicasts (poll and reply) x 1.274 ms on air at 1 Mbit/s (192 us long preamble + 51 B vendor action frame 408 us + SIFS and ACK 314 us + DIFS and mean backoff 360 us) = 159 equivalent bytes each; 40 x 159 B x 8 = 50,880 bit/s before retries',
+     source: 'ESP-NOW default 1 Mbit/s rate, Espressif IDF v4.4.7 esp_now.rst, docs/07'}
+  - {name: Diagnostic UART, need: 1000, limit: 115200, unit: bps,
+     need_basis: 'one status line per second from loop() (28 + 7 + 1 = 36 characters, e.g. "RX active=1 LED=0 test=PASS 1234 us") rounded up to protocol.serial_bytes_s 100 B/s x 10 bits per 8N1 byte = 1,000 bit/s steady state; the boot benchmark lines are a one-off',
+     source: 'Serial.begin(SERIAL_BPS) in firmware/link/src/main.cpp, configured line rate'}
+  - {name: Poll reply window, need: 27, limit: 50, unit: ms,
+     need_basis: 'poll on air 1.274 ms + remote loop pickup up to LOOP_MS 2 ms + reply on air 1.274 ms + receiver loop pickup up to 2 ms + 20 ms protocol.processing_allowance_ms for Wi-Fi task latency and MAC retries = 26.5, rounded up to 27 ms',
+     source: 'Receiver::accept in firmware/link/src/link_core.h rejects a reply when t - issued >= POLL_MS (requirements.poll_ms 50 ms)'}
+  - {name: 3.3 V regulator peak per board, need: 340, limit: 500, unit: mA,
+     need_basis: '240 mA ESP32 transmit (datasheet Table 5-4, 802.11b 1 Mbit/s at +19.5 dBm; firmware now sets 11 dBm but the datasheet gives no current at that level, so the full-power figure stays as the bound) + 100 mA board peripheral reserve from power.loads = 340 mA',
+     source: 'Adafruit Feather V2 pinouts guide, onboard regulator 500 mA peak (the AP2112 part is rated 600 mA; the lower board figure is used)'}
+  - {name: Edge to receiver LED with one lost exchange, need: 151, limit: 250, unit: ms,
+     need_basis: '131 ms worst case from sim/latency_sweep.cpp at a 50 ms poll (30 ms debounce + one lost exchange + one poll + 2 ms loop phase + 1 ms transit, swept over every press phase) + 20 ms protocol.processing_allowance_ms for Wi-Fi task latency, MAC retries and loop jitter = 151 ms',
+     source: 'S-2 in docs/02 (250 ms per transition)'}
 cost: {board_pair: 39.9, usb_pair: 24, housing: 3, build: 12, total: 78.9, landed: 88.37, reduced_landed: 59.25, quoted_pct: 51}
 power:
   supply_v: 5
@@ -60,15 +75,29 @@ power:
   total_a: 1.2
   total_w: 6
   ldo_heat_w_each: 1.02
-  # Added by the second design audit (2026-12-17). The 600 mA per board envelope above sizes the USB supply only:
-  # it exceeds the 500 mA regulator rating and would put an AP2112K junction 188 C over ambient.
-  regulator_limit_ma: 500          # Adafruit Feather V2 pinouts guide, 500 mA peak (board may ship a non-AP2112K part)
-  regulator_theta_ja_c_w: 184      # AP2112 datasheet, SOT-25, no heatsink
-  regulator_shutdown_c: 160        # AP2112 datasheet thermal shutdown
-  envelope_rise_c: 188             # 1.02 W x 184 C/W
-  continuous_ma_each: 130          # estimate: ESP32 datasheet RX 95-100 mA with Wi-Fi sleep off + 30 mA CPU, PSRAM, USB bridge, LEDs
-  continuous_ldo_w_each: 0.22      # (5 - 3.3) V x 130 mA, ignores the input diode drop
-  continuous_tj_c_at_35: 76        # 35 C ambient + 0.22 W x 184 C/W
+  # Second audit (2026-12-17): the 600 mA per board envelope above sizes the USB supply only. As a regulator
+  # operating point it exceeds the 500 mA rating and would put U2 188 C over ambient (1.02 W x 184 C/W).
+  envelope_rise_c: 188
+  # Standard v2 (2026-12-17): the real regulators, read from Adafruit's Feather V2 Eagle schematic
+  # (github.com/adafruit/Adafruit-ESP32-Feather-V2-PCB): U2 AP2112-3.3 feeds the ESP32 3.3 V net; U1 AP2112-3.3
+  # feeds the NeoPixel and STEMMA QT (V_NEOI2C), enabled by GPIO2, which the Arduino 2.0.17 variant drives high at
+  # boot. Both take VHI = USB VBUS through Schottky D4. MCP73831 U3 is the LiPo charger (no battery fitted).
+  rails:
+    - {name: U2 AP2112K-3.3 ESP32 rail continuous each board, kind: linear, vin: 5.1, vout: 3.3, i_ma: 185, i_max_ma: 500,
+       theta_ja_c_w: 184, tj_max_c: 150, ambient_c: 35,
+       i_basis: 'worst-case continuous: 100 mA Wi-Fi receive with sleep off (ESP32 datasheet Table 5-4, top of 95-100 mA) + 68 mA CPU at 240 MHz dual core (datasheet modem-sleep maximum, counted on top to stay conservative) + 2 mA transmit duty (20 frames/s x 0.6 ms on air x 140 mA above receive) + 15 mA PSRAM, USB bridge, MAX17048, LED and pull-up allowance = 185 mA',
+       vin_basis: '5.1 V adapter (Adafruit 4298 class, power.adapter_a) with the D4 Schottky drop ignored, which overstates dissipation',
+       source: 'Feather V2 schematic U2 = AP2112-3.3; AP2112 datasheet: SOT-25 theta_ja 184 C/W, Tj abs max 150 C, 600 mA min; 500 mA from the Adafruit pinouts guide (lower of the two)'}
+    - {name: U2 AP2112K-3.3 transmit burst peak each board, kind: linear, i_ma: 340, i_max_ma: 500,
+       i_basis: 'same as the budgets line 3.3 V regulator peak per board: 240 mA TX + 100 mA reserve. Current check only: each burst lasts about 1.3 ms at 20 per s, far shorter than the package thermal time constant, so heating is the continuous line above',
+       source: 'Adafruit Feather V2 pinouts guide, 500 mA peak; ESP32 datasheet Table 5-4'}
+    - {name: U1 AP2112K-3.3 NeoPixel and STEMMA QT rail each board, kind: linear, vin: 5.1, vout: 3.3, i_ma: 60, i_max_ma: 600,
+       theta_ja_c_w: 184, tj_max_c: 150, ambient_c: 35,
+       i_basis: 'firmware never writes the NeoPixel and nothing is plugged into STEMMA QT, so about 1 mA quiescent; budgeted at the 60 mA full-white NeoPixel (3 x 20 mA) as the worst case',
+       source: 'Feather V2 schematic U1 = AP2112-3.3 on V_NEOI2C; AP2112 datasheet 600 mA, 184 C/W, 150 C; Arduino-ESP32 2.0.17 variant.cpp sets NEOPIXEL_I2C_POWER (GPIO2) high'}
+    - {name: USB adapter 5 V output each board, kind: smps, i_ma: 410, i_max_ma: 3000,
+       i_basis: 'U2 peak 340 mA + U1 worst 60 mA (linear: input current = output current) + 10 mA charger, CHG LED and divider allowance = 410 mA',
+       source: 'bom/bom.csv Power line, 5 V 3 A USB-C adapter (power.adapter_a 3 A); estimate until a model is chosen'}
 simulation: {duration_ms: 6000, press_ms: 600, release_ms: 1700, second_ms: 2400, loss_ms: 3000, recover_ms: 4000, rearm_ms: 4600, third_ms: 5100, final_ms: 5700, frame_ms: 100}
 mechanical:
   # Adafruit Eagle layer 20 and component centers. Heights, pads and cable are provisional.
@@ -88,20 +117,28 @@ mechanical:
   overall: [55.2,29.66,8.4]
   offset: 19
 fits:
-  # Second audit (2026-12-17): these two used the designed 1 mm gap as the required clearance and the
-  # pocket was built from part + 2 x gap, so they passed with exactly zero margin whatever the board size.
-  # clearance_mm is now the minimum needed (FDM pocket +-0.25 mm plus PCB routing +-0.15 mm, estimate);
-  # space_mm is the CAD pocket. The open end only constrains one side, counted here as two to stay conservative.
-  - {name: PCB length to open end, part_mm: 50.8, clearance_mm: 0.4, space_mm: 52.8, basis: 'pocket from tray open edge (x = -1) to closed wall (x = 51.8) in cad/switchback_housing.py'}
-  - {name: PCB width, part_mm: 22.86, clearance_mm: 0.4, space_mm: 24.86, basis: 'pocket width w + 2 x mechanical.clearance in cad/switchback_housing.py'}
-  - {name: PCB and foam under rim, part_mm: 3.6, clearance_mm: 0, space_mm: 6}
-  - {name: USB overmold at open end, part_mm: 16, clearance_mm: 1, space_mm: 24.86}
-  - {name: Pad width on board, part_mm: 12, clearance_mm: 1, space_mm: 22.86}
-  - {name: Pad length between centers, part_mm: 6, clearance_mm: 1, space_mm: 16}
-  - {name: Antenna module width, part_mm: 14, clearance_mm: 1, space_mm: 22.86}
-  - {name: Button width from nearest side, part_mm: 2.8, clearance_mm: 1, space_mm: 12.7}
+  # Second audit (2026-12-17): clearance_mm is the minimum needed (FDM pocket +-0.25 mm plus PCB routing +-0.15 mm,
+  # estimate), not the designed 1 mm gap. Standard v2: every space_mm is measured from the CadQuery solids by
+  # measure_fits() in cad/switchback_housing.py, written to cad/out/fits.json, and the script stops if a value
+  # here differs. Fits 5-8 compare board features to the board outline (second audit finding 8, still open).
+  - {name: PCB length to open end, part_mm: 50.8, clearance_mm: 0.4, space_mm: 52.8,
+     space_basis: 'CAD: x extent of the open pocket, blank().cut(tray), from the open USB edge (x = -clearance) to the closed wall (x = 51.8)'}
+  - {name: PCB width, part_mm: 22.86, clearance_mm: 0.4, space_mm: 24.86,
+     space_basis: 'CAD: y extent of the open pocket, blank().cut(tray), side wall to side wall'}
+  - {name: PCB and foam under rim, part_mm: 3.6, clearance_mm: 0, space_mm: 6,
+     space_basis: 'CAD: z extent of the open pocket, floor top (z = base 2.4) to rim top (z = 8.4); part = pad 2 + PCB 1.6'}
+  - {name: USB overmold at open end, part_mm: 16, clearance_mm: 1, space_mm: 24.86,
+     space_basis: 'CAD: pocket mouth width at the open edge, same y extent of blank().cut(tray); part is the assumed mechanical.plug_width'}
+  - {name: Pad width on board, part_mm: 12, clearance_mm: 1, space_mm: 22.86,
+     space_basis: 'CAD: y extent of the pcb solid, drawn from the Adafruit Feather V2 Eagle outline (mechanical.board)'}
+  - {name: Pad length between centers, part_mm: 6, clearance_mm: 1, space_mm: 16,
+     space_basis: 'CAD: x distance between the two foam pad solid centres (mechanical.pad_centers 13 and 29)'}
+  - {name: Antenna module width, part_mm: 14, clearance_mm: 1, space_mm: 22.86,
+     space_basis: 'CAD: y extent of the pcb solid under the module (Adafruit Eagle outline)'}
+  - {name: Button width from nearest side, part_mm: 2.8, clearance_mm: 1, space_mm: 12.7,
+     space_basis: 'CAD: 2 x distance from the SW1 solid centre (y = 6.35, Adafruit Eagle component centre) to the nearest pcb edge'}
 wiring: {pullup_kohm: 47, led_series_kohm: 5.1, pressed_ua: 70, led_max_ma: 0.65}
-audit: {extra_loss_db: 5, stressed_margin_db: 9.9, stress_factor: 1.2, stressed_pair_w: 7.2, stressed_ldo_w: 1.224, comparisons_per_loop_allowance: 50, cycles_each_allowance: 100, loop_hz: 500, cycles_s: 2500000, plug_side_mm: 4.43}
+audit: {extra_loss_db: 5, stressed_margin_db: 10.9, stress_factor: 1.2, stressed_pair_w: 7.2, stressed_ldo_w: 1.224, comparisons_per_loop_allowance: 50, cycles_each_allowance: 100, loop_hz: 500, cycles_s: 2500000, plug_side_mm: 4.43}
 budgets_audit_note: "Logic estimate excludes RTOS, RNG and radio services. Clock from board definition in docs/07."
 
 # Deft Works standard v2 thresholds (added by playbook/scripts/sync_project.py)

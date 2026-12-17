@@ -10,6 +10,16 @@ struct Frame {
 };
 static_assert(sizeof(Frame)==FRAME_BYTES,"wire layout");
 inline Frame packet(uint32_t id,Cmd c){return {id,c,{'S','B',1}};}
+// esp_wifi_set_max_tx_power takes 0.25 dBm units and ESP-IDF 4.4 keeps only these levels,
+// rounding any other request down to the level below (esp_wifi.h, IDF v4.4.7). radio.tx_dbm in
+// params.yaml must be one of them so the link budget and the radio agree.
+constexpr bool txLevelExact(int quarter_dbm){
+    return quarter_dbm==8||quarter_dbm==20||quarter_dbm==28||quarter_dbm==34||quarter_dbm==44||
+           quarter_dbm==52||quarter_dbm==56||quarter_dbm==60||quarter_dbm==66||quarter_dbm==72||
+           quarter_dbm==80;
+}
+constexpr int TX_QUARTER_DBM=int(TX_DBM)*4;
+static_assert(txLevelExact(TX_QUARTER_DBM),"radio.tx_dbm is not a level the ESP32 stores exactly");
 struct Button {
     uint32_t changed=0;
     bool raw=false, down=false, ready=false;

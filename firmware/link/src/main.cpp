@@ -64,6 +64,12 @@ void setup(){
     if(!results||!inbox||!measure(1)||!measure(2)||!selfTest())return;
     const uint8_t blank[6]={};
     if(!memcmp(peer,blank,6)||peer[0]&1)return;
+    // Transmit at the radio.tx_dbm the link budget assumes, not the ~20 dBm default.
+    // Must follow esp_wifi_start, which WiFi.mode() has run. Stay inactive if it doesn't stick.
+    int8_t tx=0;
+    if(esp_wifi_set_max_tx_power(TX_QUARTER_DBM)!=ESP_OK ||
+       esp_wifi_get_max_tx_power(&tx)!=ESP_OK || tx!=TX_QUARTER_DBM)return;
+    Serial.printf("TX power %d.%02d dBm\n",tx/4,(tx%4)*25);
     if(esp_wifi_set_channel(CHANNEL,WIFI_SECOND_CHAN_NONE)!=ESP_OK ||
        esp_now_init()!=ESP_OK || esp_now_register_recv_cb(receive)!=ESP_OK)return;
     esp_now_peer_info_t info{};

@@ -1,0 +1,1 @@
+Path loss 60.1 dB, margin 15.9 dB

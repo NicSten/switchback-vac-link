@@ -1,0 +1,4 @@
+press  , 0 lost exchange: receiver 31-81 ms, remote feedback <= 129 ms, 169 ms of the 250 ms target left for radio and scheduling
+release, 0 lost exchange: receiver 31-81 ms, remote feedback <= 129 ms, 169 ms of the 250 ms target left for radio and scheduling
+press  , 1 lost exchange: receiver 31-131 ms, remote feedback <= 179 ms, 119 ms of the 250 ms target left for radio and scheduling
+release, 1 lost exchange: receiver 31-131 ms, remote feedback <= 179 ms, 119 ms of the 250 ms target left for radio and scheduling
