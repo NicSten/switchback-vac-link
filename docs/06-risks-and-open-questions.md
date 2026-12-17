@@ -18,5 +18,5 @@ Added by the design audit (2026-12-16)
 
 Added by the second design audit (2026-12-17)
 
-- Likely, medium impact. S-2 has no timing margin with one lost exchange: 231 ms modeled against 250 ms, before Wi-Fi task latency and MAC retries. A slow but successful pair fails S-1. Decide between a 50 ms poll and a relaxed S-2 before the garage matrix.
-- Possible, high impact. The power envelope (600 mA per board) exceeds the 500 mA regulator rating and would drive an AP2112K past thermal shutdown. Use it for USB sizing only. Measure board current and regulator temperature at sustained traffic (E-7).
+- Likely, medium impact. S-2 had no timing margin with one lost exchange at a 100 ms poll (251 ms with allowance against 250 ms). Standard v2 pass (2026-12-17): the poll is now 50 ms, giving 151 ms (60%). Residual risk: two or more lost exchanges in a row, or replies slower than the 50 ms reply window under interference, still cost a slow pair. Measure the reply window and loss bursts in the garage matrix.
+- Possible, high impact. The power envelope (600 mA per board) exceeds the 500 mA regulator rating and would drive an AP2112K past thermal shutdown. Use it for USB sizing only. The schematic confirms U2 is an AP2112-3.3; the worst-case continuous estimate is 185 mA, about 96 °C junction at 35 °C. Measure board current and regulator temperature at sustained traffic (E-7).

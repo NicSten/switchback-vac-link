@@ -18,4 +18,6 @@ Expected output once per second includes `RX active=1 LED=0 test=PASS` or TX and
 
 At startup each worker exercises 1000 random ticket exchanges. Single and dual core runs print worker and total wall times including random generation and scheduling. Dual runs double the work. The recurring known-answer test checks arming and lease expiry. No board timings, RF measurements or physical shutdown evidence yet. MAC filtering is spoofable. Timer expiry requires a running loop.
 
-Build provenance for this review used PlatformIO Core 6.2 with locally staged upstream Espressif32 6.9.0, Arduino-ESP32 2.0.17, GCC 8.4.0 esp-2021r2-patch5, esptool 4.5.1 and SCons 4.11.1 because registry access was unavailable.
+The platform is pinned to Espressif32 6.10.0 (standard v2, 2026-12-17), which CI compiles; it has not been built locally since, because the PlatformIO registry is unreachable here. Both roles set transmit power to 11 dBm after Wi-Fi starts (`esp_wifi_set_max_tx_power(44)`, read back and printed as `TX power 11.00 dBm`) and stay inactive if the radio reports another level. The poll is 50 ms. The host test counts every check and exits non-zero on any failure, also with `-DNDEBUG`.
+
+Earlier build provenance (second audit) used PlatformIO Core 6.2 with locally staged upstream Espressif32 6.9.0, Arduino-ESP32 2.0.17, GCC 8.4.0 esp-2021r2-patch5, esptool 4.5.1 and SCons 4.11.1 because registry access was unavailable.

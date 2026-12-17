@@ -12,7 +12,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 06 Power (`/dw-power`): `docs/04-power-budget.md`
 - [x] 07 Risks (part of `/dw-bom` and `/dw-power`, finished in `/dw-audit`): `docs/06-risks-and-open-questions.md`
 - [x] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
-- [x] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md`
+- [ ] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md` (re-tick when CI's `pio run` passes on espressif32@6.10.0 with the TX power change)
 - [x] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
 - [x] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
 - [x] 12 Independent audit (`/dw-audit`, fresh session): `docs/10-design-audit.md`
@@ -23,7 +23,8 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - Start with a shop vacuum. Confirm model, current, motor starting demand and manufacturer permission for remote starting before selecting a switching device.
 - Test at 10 m indoors with a handheld remote. Confirm distance and obstructions.
 - Confirm budget and control preference. Current assumptions are a $149 illustrative scenario, USB power and hold-to-run. Confirm before selecting a field design.
-- Choose a 50 ms poll or a relaxed S-2 (250 ms). Until then `gate_check budgets` fails on the timing line added by the second audit.
+- Poll every 50 ms (chosen 2026-12-17 in the standard v2 pass). S-2 one-loss case 151 of 250 ms. To overrule, keep 100 ms and relax S-2 to about 360 ms.
+- Transmit at 11 dBm (chosen 2026-12-17), the nearest ESP32 power level at or above the 10 dBm the link budget assumed. Lower (8.5 dBm) cuts link margin to 13.4 dB.
 
 ## Log
 
@@ -42,3 +43,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 12 Audit seven findings and fix debounce, stale state and timing claim
 - 2026-12-16 · 13 Publish the audited concept, reproduction checks and bench record
 - 2026-12-17 · Second audit: 8 findings, 5 fixed (regulator model, zero-margin fits, board quote, airtime, negative constant); S-2 timing budget gated and open
+- 2026-12-17 · Standard v2: 50 ms poll, 11 dBm TX power in firmware, regulator rails from the schematic, need/space bases, CAD-measured fits, repro list, marked headline numbers; stage 09 awaits CI compile

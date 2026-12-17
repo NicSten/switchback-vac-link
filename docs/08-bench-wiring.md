@@ -13,7 +13,7 @@
 
 The [board source and variant](07-market-research.md) define both nets. Neither is a boot strap or allocated to onboard flash or PSRAM. GPIO13 also serves JTAG and ADC2. Disable external debug use and avoid analog reads during Wi-Fi. GPIO38 needs its onboard 47 kΩ pull-up. Check idle near 3.3 V and pressed near ground (about 70 µA, contact resistance negligible against the pull-up). Even with zero diode drop, 5.1 kΩ limits indicator current to 0.65 mA. Do not connect a coil. No external analog bus, shared ground, clock or jumper wires between boards.
 
-[Timing budget](03-system-design.md) covers both links. UART diagnostics at 100 bytes/s × 10 bits fit 115200 baud. Radio uses 8 bytes × 8 bits × 2 directions × 10 Hz before overhead. No software clock divider.
+[Timing budget](03-system-design.md) covers both links. UART diagnostics at 100 bytes/s × 10 bits fit 115200 baud. Radio uses 8 bytes × 8 bits × 2 directions × 20 Hz (50 ms poll) before overhead. No software clock divider.
 
 | Bench | Eventual product | Consequence |
 |---|---|---|

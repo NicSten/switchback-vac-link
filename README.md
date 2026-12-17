@@ -16,9 +16,9 @@ Hold the remote button to request suction. A second ESP32 polls the remote and g
 | Link | ESP-NOW between fixed peers | Bluetooth or wired controls |
 | Power | Separate USB supplies | USB dongle or wired DC supply |
 | Compatibility | Independent indicator prototype | Some remotes need a compatible extractor |
-| Cost evidence | $78.90 for one kit, 51% quoted | Comparable package prices unavailable |
+| Cost evidence | <!-- dw:bom_total -->$78.90<!-- /dw --> for one kit, <!-- dw:quoted_pct -->51%<!-- /dw --> quoted | Comparable package prices unavailable |
 
-**Cost at one kit** is 51% distributor-quoted (the two boards) and 49% estimated. The $88.37 landed model misses both direct and retail cost ceilings at the illustrative $149 price. It excludes the 120 V controller and qualification. [Line items](bom/bom.csv) · [Roll-up](bom/summary.md)
+**Cost at one kit** is <!-- dw:quoted_pct -->51%<!-- /dw --> distributor-quoted (the two boards) and <!-- dw:estimated_pct -->49%<!-- /dw --> estimated. The <!-- dw:landed -->$88.37<!-- /dw --> landed model misses both direct and retail cost ceilings at the illustrative <!-- dw:retail -->$149<!-- /dw --> price. It excludes the 120 V controller and qualification. [Line items](bom/bom.csv) · [Roll-up](bom/summary.md)
 
 ## Design record
 
