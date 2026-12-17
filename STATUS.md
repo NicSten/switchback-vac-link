@@ -12,7 +12,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 06 Power (`/dw-power`): `docs/04-power-budget.md`
 - [x] 07 Risks (part of `/dw-bom` and `/dw-power`, finished in `/dw-audit`): `docs/06-risks-and-open-questions.md`
 - [x] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
-- [ ] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md` (re-tick when CI's `pio run` passes on espressif32@6.10.0 with the TX power change)
+- [ ] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md` (re-tick when the CI pio run passes on espressif32@6.10.0 with the TX power change)
 - [x] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
 - [x] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
 - [x] 12 Independent audit (`/dw-audit`, fresh session): `docs/10-design-audit.md`
