@@ -255,7 +255,17 @@ def check_power():
         if u > BUDGET_MAX and not r.get("accept"):
             fail("power", line + f" (over {BUDGET_MAX:.0%})")
             continue
-        if r.get("kind", "linear") == "linear" and "theta_ja_c_w" in r:
+        linear = r.get("kind", "linear") == "linear"
+        if linear and "vin" in r and "vout" in r:
+            vin, vout = float(r["vin"]), float(r["vout"])
+            drop = float(r.get("dropout_v", 0))
+            if vin - vout <= drop:
+                fail("power", f"rail {name}: linear regulator can't make {vout:g} V from {vin:g} V"
+                     + (f" with {drop:g} V dropout" if drop else ""))
+                continue
+            if "theta_ja_c_w" not in r:
+                warn("power", f"rail {name}: no theta_ja_c_w, so no thermal check")
+        if linear and "theta_ja_c_w" in r:
             pd = (float(r["vin"]) - float(r["vout"])) * i / 1000
             tj = float(r.get("ambient_c", 40)) + pd * float(r["theta_ja_c_w"])
             tmax = float(r.get("tj_max_c", 125)) - 20
