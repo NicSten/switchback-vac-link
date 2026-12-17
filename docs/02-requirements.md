@@ -27,4 +27,10 @@ Added by the design audit (2026-12-16)
 |---|---|---|---|---|
 | S-7 | Inhibit during press debounce | 0 starts without release | A pending press could masquerade as release | Host regression and bench sweep local stop release across the remote debounce interval |
 
+Added by the second design audit (2026-12-17)
+
+| ID | Requirement | Target | Why | Verify by |
+|---|---|---|---|---|
+| E-7 | Onboard regulator load | ≤500 mA peak per board and ≤125 °C junction estimate at 35 °C | E-1 bounds USB input but not the 500 mA Feather regulator | Bench current probe on 3V rail at sustained traffic and thermocouple on the regulator |
+
 For S-1 count a pair only when both S-2 edges pass. For S-5 use a sustained local press and record the shortest detected pulse. For S-6 interrupt receiver-to-remote traffic and test across timer rollover.

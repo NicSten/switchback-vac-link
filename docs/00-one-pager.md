@@ -8,7 +8,7 @@ A woodworker wants to start a vacuum from the bench. Switchback uses a handheld 
 |---|---|
 | Garage reach | 10 m target with 14.9 dB modeled margin, 9.9 dB under another 5 dB loss. No field measurements |
 | Control | 250 ms target for healthy edges. In simulation the final reply at 2.9 s expired at 3.4 s. Holding through recovery kept the request off |
-| Economics | $89 kit, $99.68 landed, 100% estimated. Both sales channels miss the illustrative $149 target before motor control or compliance |
+| Economics | $78.90 kit, $88.37 landed, 51% quoted (boards) and 49% estimated. Both sales channels miss the illustrative $149 target before motor control or compliance |
 
 The [audit](10-design-audit.md) found seven issues. It corrected a false release during debounce, expiry of stale feedback across timer rollover and the feedback timing analysis. Both firmware roles compile. [Watch the simulated dropout](../assets/demo.gif).
 
@@ -19,7 +19,7 @@ The [audit](10-design-audit.md) found seven issues. It corrected a false release
 
 ## Next spend
 1. Confirm appliance eligibility, inspect cable dimensions and obtain real quotes. No hardware spend.
-2. If approved, source the pair of boards and USB kits. Allow $74 in estimated materials.
+2. If approved, source the pair of boards and USB kits. Allow $63.90 in materials, of which $39.90 is quoted.
 3. Trial the carriers and run the garage matrix. Allow $3 for consumed materials and $12 for checkout and packaging. These are estimates. Equipment, engineering time, full spool purchases and mains hardware are excluded.
 
 Nothing has been ordered. Use the [trial record](bench-record.md) to decide whether to proceed.

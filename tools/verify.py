@@ -54,6 +54,9 @@ if __name__ == '__main__':
         binary = Path(tmp) / 'test'
         run('g++', '-O2', '-std=c++17', '-Isrc', 'test_host/host_test.cpp', '-o', binary, cwd=LINK)
         run(binary)
+        sweep = Path(tmp) / 'sweep'
+        run('g++', '-O2', '-std=c++17', '-Ifirmware/link/src', 'sim/latency_sweep.cpp', '-o', sweep)
+        run(sweep)
     run(PY, 'sim/range.py')
     run(PY, 'sim/switchback_sim.py', '--quick')
     run('pio', 'run', '-d', LINK)

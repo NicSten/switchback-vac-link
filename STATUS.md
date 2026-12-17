@@ -23,6 +23,7 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - Start with a shop vacuum. Confirm model, current, motor starting demand and manufacturer permission for remote starting before selecting a switching device.
 - Test at 10 m indoors with a handheld remote. Confirm distance and obstructions.
 - Confirm budget and control preference. Current assumptions are a $149 illustrative scenario, USB power and hold-to-run. Confirm before selecting a field design.
+- Choose a 50 ms poll or a relaxed S-2 (250 ms). Until then `gate_check budgets` fails on the timing line added by the second audit.
 
 ## Log
 
@@ -40,3 +41,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 11 Verify onboard pin map and generate wiring views
 - 2026-12-16 · 12 Audit seven findings and fix debounce, stale state and timing claim
 - 2026-12-16 · 13 Publish the audited concept, reproduction checks and bench record
+- 2026-12-17 · Second audit: 8 findings, 5 fixed (regulator model, zero-margin fits, board quote, airtime, negative constant); S-2 timing budget gated and open
