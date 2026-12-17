@@ -8,11 +8,11 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - [x] 02 Research (`/dw-research`): `docs/07-market-research.md`
 - [x] 03 Requirements (`/dw-requirements`): `docs/02-requirements.md`
 - [x] 04 Architecture (`/dw-architecture`): `docs/03-system-design.md`
-- [x] 05 BOM and cost (`/dw-bom`): `bom/bom.csv, docs/05-bom-and-cost.md`
+- [ ] 05 BOM and cost (`/dw-bom`): `bom/bom.csv, docs/05-bom-and-cost.md` (open: the stage also writes this project's file in Deft-Works-Designs/inventory/projects/, which doesn't exist yet)
 - [x] 06 Power (`/dw-power`): `docs/04-power-budget.md`
 - [x] 07 Risks (part of `/dw-bom` and `/dw-power`, finished in `/dw-audit`): `docs/06-risks-and-open-questions.md`
 - [x] 08 Simulation and demo (`/dw-sim`): `sim/README.md`
-- [ ] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md` (re-tick when the CI pio run passes on espressif32@6.10.0 with the TX power change)
+- [x] 09 Firmware bench sketch (`/dw-firmware`): `firmware/README.md`
 - [x] 10 CAD and renders (`/dw-cad`): `docs/09-housings.md`
 - [x] 11 Bench wiring (`/dw-wiring`): `docs/08-bench-wiring.md`
 - [x] 12 Independent audit (`/dw-audit`, fresh session): `docs/10-design-audit.md`
@@ -44,3 +44,4 @@ same commit. `python tools/gate_check.py files` fails if a ticked file is missin
 - 2026-12-16 · 13 Publish the audited concept, reproduction checks and bench record
 - 2026-12-17 · Second audit: 8 findings, 5 fixed (regulator model, zero-margin fits, board quote, airtime, negative constant); S-2 timing budget gated and open
 - 2026-12-17 · Standard v2: 50 ms poll, 11 dBm TX power in firmware, regulator rails from the schematic, need/space bases, CAD-measured fits, repro list, marked headline numbers; stage 09 awaits CI compile
+- 2026-12-17 · 09 closed: dw-ci GitHub Actions run 49961841786 compiled every firmware environment on espressif32@6.10.0 and passed gate_check --slow
