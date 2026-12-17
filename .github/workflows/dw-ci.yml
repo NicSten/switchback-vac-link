@@ -1,0 +1,30 @@
+# Deft Works standard CI (playbook v2). Same checks Nic runs locally, on every push and PR.
+# A red X here means the repo isn't at the Deft Works standard; don't merge it.
+name: dw-ci
+on: [push, pull_request]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Mechanical gates, host tests and sim reproduction
+        run: python tools/gate_check.py --slow
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/*/platformio.ini') }}
+      - run: pip install platformio
+      - name: Every sketch, every environment, must compile
+        run: |
+          for d in firmware/*/; do
+            if [ -f "$d/platformio.ini" ]; then pio run -d "$d" || exit 1; fi
+          done

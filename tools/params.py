@@ -14,6 +14,8 @@ PARAMS_FILE = ROOT / "design" / "params.yaml"
 
 
 def load(path=PARAMS_FILE):
+    if not Path(path).exists():  # lets gate_check report "missing" instead of crashing
+        return {}
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
 

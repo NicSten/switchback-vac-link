@@ -1,0 +1,8 @@
+# Each command must regenerate the listed committed files byte for byte.
+# `python tools/gate_check.py --slow` (and CI) copies the repo, runs each command in the copy
+# and diffs. Fix seeds and sort outputs so reruns are deterministic. Leave GIF/MP4 out
+# (encoders aren't byte-stable); list the CSV/JSON the media are drawn from.
+[]
+# - run: python sim/<codename>_sim.py --quick
+#   outputs: [sim/results.csv]
+#   timeout_s: 600

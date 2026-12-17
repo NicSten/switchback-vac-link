@@ -103,3 +103,9 @@ fits:
 wiring: {pullup_kohm: 47, led_series_kohm: 5.1, pressed_ua: 70, led_max_ma: 0.65}
 audit: {extra_loss_db: 5, stressed_margin_db: 9.9, stress_factor: 1.2, stressed_pair_w: 7.2, stressed_ldo_w: 1.224, comparisons_per_loop_allowance: 50, cycles_each_allowance: 100, loop_hz: 500, cycles_s: 2500000, plug_side_mm: 4.43}
 budgets_audit_note: "Logic estimate excludes RTOS, RNG and radio services. Clock from board definition in docs/07."
+
+# Deft Works standard v2 thresholds (added by playbook/scripts/sync_project.py)
+standard:
+  budget_max_fraction: 0.70
+  fits_min_margin_mm: 0.5
+  bom_quoted_min_fraction: 0.60
