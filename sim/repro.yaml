@@ -1,8 +1,16 @@
 # Each command must regenerate the listed committed files byte for byte.
 # `python tools/gate_check.py --slow` (and CI) copies the repo, runs each command in the copy
-# and diffs. Fix seeds and sort outputs so reruns are deterministic. Leave GIF/MP4 out
-# (encoders aren't byte-stable); list the CSV/JSON the media are drawn from.
-[]
-# - run: python sim/<codename>_sim.py --quick
-#   outputs: [sim/results.csv]
-#   timeout_s: 600
+# and diffs. GIF/MP4/PNG are left out (encoders aren't byte-stable); the CSV/text they are drawn
+# from is listed. All four jobs are deterministic: fixed tickets, fixed sweep order, no RNG.
+- run: python3 sim/switchback_sim.py --quick
+  outputs: [firmware/link/src/settings.h, assets/trace.csv]
+  timeout_s: 300
+- run: exe=$(mktemp) && g++ -O2 -std=c++17 -Ifirmware/link/src sim/latency_sweep.cpp -o "$exe" && "$exe" > sim/latency_sweep.txt; s=$?; rm -f "$exe"; exit $s
+  outputs: [sim/latency_sweep.txt]
+  timeout_s: 300
+- run: python3 sim/range.py > sim/range.txt
+  outputs: [sim/range.txt]
+  timeout_s: 60
+- run: python3 cad/switchback_housing.py
+  outputs: [cad/out/fits.json, cad/render.yaml]
+  timeout_s: 600
